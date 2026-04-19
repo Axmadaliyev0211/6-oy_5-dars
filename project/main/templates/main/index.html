@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {{title}} </title>
+</head>
+<body>
+    
+<a href="{% url 'home' %}" style="text-decoration: none;"><h1 style="color: green;">BARCHA BRANDLAR</h1></a>
+{% for brand in brands %}
+<a href="{% url 'car_by_brand' brand.id %}" style="font-size: large; text-decoration: none; color: blue;"> {{brand.name}}&nbsp;&nbsp;&nbsp;  </a>
+
+{% endfor %}
+
+
+<h1 style="color: brown;">MASHINALAR RO'YXATI</h1>
+
+{% for car in cars %}
+
+<ul>
+    <li><h2 style="color: crimson;">Name:<a href="{% url 'detail' car.id %} " style="text-decoration: none; color: chocolate;"> {{car.name}}</a></h2></li>
+</ul>
+
+{% endfor %}
+
+</body>
+</html>
